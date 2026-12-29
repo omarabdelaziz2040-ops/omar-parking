@@ -413,7 +413,7 @@ function phong(hex, shin, spec){
 function initGL(){
   var stage = document.getElementById('stage');
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.4));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.id = 'cv';
@@ -822,7 +822,7 @@ function updateCamera(dt, instant){
 function resizeGL(){
   var stage = document.getElementById('stage');
   var w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
-  var pr = Math.min(window.devicePixelRatio || 1, 2);
+  var pr = Math.min(window.devicePixelRatio || 1, 1.4);
   if(renderer.__w === w && renderer.__h === h && renderer.__pr === pr && Math.abs(camera.aspect - w/h) < 0.001) return;
   renderer.__w = w; renderer.__h = h; renderer.__pr = pr;
   renderer.setPixelRatio(pr);
@@ -1427,9 +1427,10 @@ function perfTick(ts){
   if(!perfFirst){ perfFirst = ts; perfPrev = ts; return; }
   perfMs.push(ts - perfPrev);
   perfPrev = ts;
-  if(ts - perfFirst < 4000) return;
+  if(perfMs.length < 2) return;
   var el = document.getElementById('diag');
-  var s2 = perfMs.slice(20).sort(function(a,b){ return a-b; });
+  var s2 = perfMs.slice(1).sort(function(a,b){ return a-b; });
+  if(!s2.length) return;
   var info = renderer.info;
   if(el){
     el.hidden = false;
