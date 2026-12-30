@@ -30,9 +30,9 @@ src/
   apk/
     build.sh          builds, aligns and signs OmarParking.apk
     AndroidManifest.xml
-    java/com/omar/parking/MainActivity.java
-    res/              launcher icons (mipmap-* and adaptive foreground)
-    assets/           index.html is copied in here by build.sh
+    MainActivity.java the WebView wrapper (package com.omar.parking)
+    icons.zip         res/ tree: launcher icons, styles, strings, plus logo_1024.png
+    assets/           created at build time; build.sh copies index.html in here
 ```
 
 ## Rebuild the HTML
@@ -58,7 +58,8 @@ ANDROID_SDK=/path/to/android-sdk JAVA_HOME=/path/to/jdk \
   src/apk/build.sh OmarParking.html
 ```
 
-`build.sh` copies the HTML to `apk/assets/index.html`, compiles the resources and
+`build.sh` unpacks `icons.zip` into `res/` if `res/` is missing, copies the HTML to
+`apk/assets/index.html`, compiles the resources and
 `MainActivity.java`, adds `classes.dex`, zipaligns, signs with `apk/debug.keystore`
 (created on first run, alias `androiddebugkey`, password `android`) and verifies the
 result. Package `com.omar.parking`, minSdk 29, targetSdk 33, versionCode 1.
