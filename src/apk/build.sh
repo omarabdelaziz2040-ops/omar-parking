@@ -28,6 +28,11 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 cp "$HTML" "$HERE/assets/index.html"
 cd "$HERE"
+# launcher icons ship as icons.zip so the whole res/ tree is one file
+if [ ! -d res ] && [ -f icons.zip ]; then
+  unzip -q -o icons.zip -d .
+  echo "== unpacked icons.zip into res/"
+fi
 rm -rf build out && mkdir -p build/gen build/classes build/dex out
 
 echo "== aapt2 compile"
@@ -48,7 +53,7 @@ echo "== aapt2 link"
 echo "== javac"
 javac -source 11 -target 11 -encoding UTF-8 -classpath "$PLAT" -d build/classes \
   build/gen/com/omar/parking/R.java \
-  java/com/omar/parking/MainActivity.java 2>&1 | grep -v "bootstrap class path" || true
+  "$HERE/MainActivity.java" 2>&1 | grep -v "bootstrap class path" || true
 
 echo "== d8"
 "$BT/d8" --lib "$PLAT" --min-api 29 --output build/dex $(find build/classes -name '*.class')
