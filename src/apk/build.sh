@@ -26,6 +26,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 [ -f "$HTML" ] || { echo "missing HTML: $HTML (run build3d.py first)"; exit 1; }
 [ -d "$BT" ] || { echo "missing build-tools at $BT"; exit 1; }
 
+mkdir -p "$HERE/assets"
 cp "$HTML" "$HERE/assets/index.html"
 cd "$HERE"
 # launcher icons ship as icons.zip so the whole res/ tree is one file
