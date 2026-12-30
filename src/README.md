@@ -68,6 +68,22 @@ Keep the keystore: Android only accepts an update signed with the same key. If t
 keystore is lost, the new APK will not install over the old one and the package has
 to be uninstalled first.
 
+## Signing key
+
+`src/apk/omar-parking-debug.keystore` is the key the published APK is signed with.
+Android only accepts an update signed with the same key, so keep this file: without
+it a new APK will not install over the copy already on a phone, and the package has
+to be uninstalled first.
+
+- alias: `androiddebugkey`
+- store password: `android`
+- key password: `android`
+- key algorithm: RSA 2048, validity 10000 days
+- `build.sh` uses `apk/debug.keystore`; copy this file to that name before building,
+  or set `KS` in the script.
+
+It is a debug key with a public password, which is why it is committed here.
+
 ## Deploy
 
 The site is GitHub Pages on `main`, root folder, so deploying means replacing two
