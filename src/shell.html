@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0f14" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Omar Parking</title>
+<style>
+__FONT_CSS__
+:root{
+  --bg:#0a0f14; --panel:#141d27; --panel2:#1d2937; --line:#26333f;
+  --ink:#eaf1f8; --muted:#8ea1b4;
+  --accent:#ff5a1f; --accent2:#ffb020; --ok:#2fbf71; --bad:#e5484d;
+  --deck:clamp(146px, 25vh, 200px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none;
+  -webkit-font-smoothing:antialiased;
+}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+
+/* ---------- HUD ---------- */
+#hud{flex:0 0 auto;height:58px;display:flex;align-items:center;gap:10px;padding:6px 12px 4px;}
+.hbtn{
+  width:42px;height:42px;flex:0 0 auto;border:0;border-radius:14px;
+  background:var(--panel);color:var(--ink);font-size:15px;line-height:1;
+  display:grid;place-items:center;font-family:inherit;letter-spacing:-1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hbtn:active{background:var(--panel2);transform:scale(.96);}
+#hudMid{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;}
+#lvlName{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#timerPill{
+  font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;
+  background:var(--panel);border-radius:12px;padding:5px 11px;color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+#timerPill.low{color:#fff;background:#7a1f22;}
+#lives{display:flex;gap:4px;flex:0 0 auto;}
+#lives .heart{font-size:17px;color:var(--bad);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));transition:opacity .2s, transform .2s;}
+#lives .heart.gone{opacity:.22;transform:scale(.85);}
+
+/* ---------- stage ---------- */
+#stage{flex:1 1 auto;position:relative;min-height:0;overflow:hidden;}
+#cv{display:block;position:absolute;inset:0;width:100%;height:100%;}
+
+/* ---------- deck ---------- */
+#deck{
+  flex:0 0 auto;height:var(--deck);direction:ltr;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px 12px;gap:8px;
+  background:linear-gradient(to top, rgba(8,12,17,.95), rgba(8,12,17,.55));
+}
+.pad{display:flex;gap:12px;align-items:center;}
+.pbtn{
+  width:clamp(62px,20vw,88px);height:clamp(62px,20vw,88px);
+  border:0;border-radius:24px;font-family:inherit;font-size:26px;font-weight:700;
+  color:#dce7f2;background:linear-gradient(180deg,#243343,#18232f);
+  box-shadow:0 6px 0 #0e161e, inset 0 1px 0 rgba(255,255,255,.09);
+  display:grid;place-items:center;touch-action:none;
+}
+.pbtn:active,.pbtn.on{transform:translateY(4px);box-shadow:0 2px 0 #0e161e, inset 0 1px 0 rgba(255,255,255,.09);}
+.pbtn.gas{background:linear-gradient(180deg,#2f9e63,#1f7a49);box-shadow:0 6px 0 #12492c, inset 0 1px 0 rgba(255,255,255,.12);color:#eafff2;}
+.pbtn.gas:active,.pbtn.gas.on{box-shadow:0 2px 0 #12492c, inset 0 1px 0 rgba(255,255,255,.12);}
+.pbtn.rev{background:linear-gradient(180deg,#8d3b3f,#6a2a2d);box-shadow:0 6px 0 #451b1d, inset 0 1px 0 rgba(255,255,255,.1);color:#ffe9ea;}
+.pbtn.rev:active,.pbtn.rev.on{box-shadow:0 2px 0 #451b1d, inset 0 1px 0 rgba(255,255,255,.1);}
+
+/* ---------- overlay ---------- */
+#ov{
+  position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(5,8,12,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  animation:fadeIn .18s ease-out;
+}
+#ov.hidden{display:none;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card{
+  width:100%;max-width:420px;max-height:100%;overflow:auto;
+  background:linear-gradient(180deg,#16202b,#101821);
+  border:1px solid var(--line);border-radius:26px;padding:20px 18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  text-align:center;
+}
+.card h1{margin:0;font-size:30px;font-weight:900;letter-spacing:.2px;}
+.card h2{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--muted);}
+.card p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7;}
+.big{
+  display:block;width:100%;margin-top:14px;padding:15px 18px;border:0;border-radius:18px;
+  font-family:inherit;font-size:18px;font-weight:900;color:#1b0c05;
+  background:linear-gradient(180deg,#ff7a3c,#ff5a1f);
+  box-shadow:0 6px 0 #a8350d;
+}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #a8350d;}
+.big.ghost{background:linear-gradient(180deg,#22303e,#1a2530);color:var(--ink);box-shadow:0 6px 0 #0d141b;}
+.big.ghost:active{box-shadow:0 3px 0 #0d141b;}
+.row{display:flex;gap:10px;}
+.row .big{margin-top:12px;}
+.logo{width:96px;height:96px;margin:2px auto 8px;display:block;}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0 2px;font-size:40px;line-height:1;}
+.stars .s{color:#2b3947;transition:color .2s;}
+.stars .s.on{color:var(--accent2);text-shadow:0 0 18px rgba(255,176,32,.5);animation:pop .45s cubic-bezier(.2,1.5,.4,1) both;}
+@keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.tile{
+  position:relative;border:0;border-radius:18px;padding:12px 6px 8px;font-family:inherit;
+  background:linear-gradient(180deg,#22303e,#1a2530);color:var(--ink);
+  box-shadow:0 4px 0 #0d141b;min-height:74px;
+}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #0d141b;}
+.tile .num{display:block;font-size:20px;font-weight:900;line-height:1.15;}
+.tile .st{display:block;font-size:11px;letter-spacing:1px;color:var(--accent2);height:14px;line-height:1;}
+.tile.locked{background:#1b2632;border:1px solid #26333f;color:#4d5c6b;box-shadow:none;}
+.tile .lk{font-size:19px;display:block;line-height:1.1;}
+.tile.cur{outline:2px solid var(--accent);outline-offset:1px;}
+.tiny{
+  margin-top:14px;background:none;border:0;color:#6f8296;font-family:inherit;font-size:12px;
+  text-decoration:underline;padding:6px;
+}
+.toast{
+  position:absolute;left:50%;top:14px;transform:translateX(-50%);
+  background:rgba(229,72,77,.92);color:#fff;font-weight:900;font-size:15px;
+  padding:8px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s;
+  z-index:15;white-space:nowrap;
+}
+.toast.show{opacity:1;}
+.hint{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  background:rgba(10,15,20,.8);border:1px solid var(--line);color:#cfe0ee;
+  font-size:12.5px;padding:7px 14px;border-radius:999px;pointer-events:none;
+  transition:opacity .4s;white-space:nowrap;z-index:12;
+}
+.hint.gone{opacity:0;}
+
+#arrow{position:absolute;left:50%;top:12px;width:34px;height:34px;margin-left:-17px;
+  display:none;place-items:center;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));opacity:.9;z-index:11;}
+#arrow.on{display:grid;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <button id="btnPause" class="hbtn" aria-label="إيقاف مؤقت">❚❚</button>
+    <div id="hudMid">
+      <div id="lvlName">Omar Parking</div>
+      <div id="timerPill"><span id="timer">0:00</span></div>
+    </div>
+    <div id="lives"></div>
+  </header>
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div id="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 L20 20 L12 16 L4 20 Z" fill="#8ef0b9"/></svg></div>
+    <div class="toast" id="toast"></div>
+    <div class="hint" id="hint">وصل العربية جوه المربع الأخضر</div>
+  </main>
+  <footer id="deck">
+    <div class="pad">
+      <button class="pbtn" id="bLeft" aria-label="شمال">◀</button>
+      <button class="pbtn" id="bRight" aria-label="يمين">▶</button>
+    </div>
+    <div class="pad">
+      <button class="pbtn gas" id="bGas" aria-label="قدّم">▲</button>
+      <button class="pbtn rev" id="bRev" aria-label="ريفرس">▼</button>
+    </div>
+  </footer>
+  <div id="ov" class="hidden"></div>
+  <div id="diag" hidden></div>
+</div>
+<script>__THREE__</script>
+<script>__GAME__</script>
+</body>
+</html>
