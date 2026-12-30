@@ -29,8 +29,11 @@ PARTS = [
 CDN_THREE = 'https://unpkg.com/three@0.149.0/build/three.min.js'
 
 
-def read(path, mode='r'):
-    with open(path, mode) as f:
+def read(path, mode='r', encoding=None):
+    if 'b' in mode:
+        with open(path, mode) as f:
+            return f.read()
+    with open(path, mode, encoding=encoding) as f:
         return f.read()
 
 
