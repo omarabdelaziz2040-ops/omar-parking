@@ -100,7 +100,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* ---------- HUD ---------- */
 #hud{position:absolute;inset:0;z-index:20;pointer-events:none}
-#hud .tl{position:absolute;inset-inline-start:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));
+#hud .tl{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));
   display:flex;flex-direction:column;gap:7px;align-items:flex-start}
 #money{background:rgba(14,21,28,.82);border:1px solid rgba(80,100,120,.45);border-radius:999px;
   padding:6px 13px;font-size:13.5px;font-weight:800;color:#ffd27a;backdrop-filter:blur(4px)}
@@ -108,16 +108,16 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   border-radius:12px;padding:7px 11px;font-size:12.5px;font-weight:700;line-height:1.35;display:none}
 #missionbar.on{display:block}
 #missionbar .timer{color:#ffb347}
-#mapwrap{position:absolute;inset-inline-end:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));
+#mapwrap{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));
   width:104px;height:104px;border-radius:14px;overflow:hidden;border:1px solid rgba(90,110,130,.5);
   background:rgba(12,18,24,.78);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #minimap{width:100%;height:100%;display:block}
-#speedo{position:absolute;inset-inline-end:calc(10px + env(safe-area-inset-right));
-  bottom:calc(150px + env(safe-area-inset-bottom));width:112px;height:112px;display:block}
+#speedo{position:absolute;right:calc(10px + env(safe-area-inset-right));
+  bottom:calc(112px + env(safe-area-inset-bottom));width:112px;height:112px;display:block}
 #cam{position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));
   width:42px;height:42px;border-radius:12px;background:rgba(14,21,28,.82);border:1px solid rgba(80,100,120,.5);
   pointer-events:auto;font-size:18px;display:flex;align-items:center;justify-content:center}
-#pausebtn{position:absolute;inset-inline-end:calc(12px + env(safe-area-inset-right));
+#pausebtn{position:absolute;left:calc(12px + env(safe-area-inset-left));
   top:calc(122px + env(safe-area-inset-top));width:42px;height:42px;border-radius:12px;
   background:rgba(14,21,28,.82);border:1px solid rgba(80,100,120,.5);pointer-events:auto;font-size:16px;
   display:flex;align-items:center;justify-content:center}
@@ -133,30 +133,31 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   color:#dfe9f2;font-size:22px;font-weight:800;backdrop-filter:blur(3px);transition:background .08s,transform .08s}
 .tbtn.act{background:rgba(240,166,60,.55);border-color:#ffd27a;transform:scale(.97)}
 #steerL,#steerR{width:74px;height:74px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:26px}
-#steerL{inset-inline-start:calc(14px + env(safe-area-inset-left))}
-#steerR{inset-inline-start:calc(98px + env(safe-area-inset-left))}
-#gas{width:82px;height:82px;inset-inline-end:calc(14px + env(safe-area-inset-right));
+#steerL{left:calc(14px + env(safe-area-inset-left))}
+#steerR{left:calc(98px + env(safe-area-inset-left))}
+#gas{width:82px;height:82px;right:calc(14px + env(safe-area-inset-right));
   bottom:calc(18px + env(safe-area-inset-bottom));font-size:24px;background:rgba(40,120,80,.55);border-color:rgba(110,220,170,.5)}
-#brake{width:74px;height:64px;inset-inline-end:calc(104px + env(safe-area-inset-right));
+#brake{width:74px;height:64px;right:calc(104px + env(safe-area-inset-right));
   bottom:calc(18px + env(safe-area-inset-bottom));font-size:20px;background:rgba(150,50,50,.5);border-color:rgba(230,120,120,.5)}
-#hand{width:64px;height:52px;inset-inline-end:calc(14px + env(safe-area-inset-right));
-  bottom:calc(108px + env(safe-area-inset-bottom));font-size:13px;background:rgba(120,90,30,.55)}
+#hand{width:76px;height:52px;left:50%;transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom));font-size:12px;background:rgba(120,90,30,.55)}
 .touch-only{display:none}
 body.touch .touch-only{display:flex}
 body:not(.touch) .touch-only{display:none}
 @media (orientation:landscape){
   #mapwrap{width:92px;height:92px}
-  #speedo{width:96px;height:96px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  #speedo{width:92px;height:92px;bottom:calc(94px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
   #steerL,#steerR{width:66px;height:66px;bottom:calc(12px + env(safe-area-inset-bottom))}
   #gas{width:74px;height:74px;bottom:calc(12px + env(safe-area-inset-bottom))}
   #brake{width:66px;height:56px;bottom:calc(12px + env(safe-area-inset-bottom))}
-  #hand{bottom:calc(94px + env(safe-area-inset-bottom))}
+  #hand{bottom:calc(14px + env(safe-area-inset-bottom));width:70px;height:46px}
+  #pausebtn{top:calc(110px + env(safe-area-inset-top))}
 }
 #diag{position:absolute;inset-inline:0;bottom:0;max-height:44%;overflow:auto;font:11px/1.4 monospace;
   background:#000d;color:#9fe;padding:8px;white-space:pre-wrap;z-index:70;display:none}
 #diag.on{display:block}
 </style>
-<!-- egypt-open-world build 2027-01-01T20:45:53.644Z -->
+<!-- egypt-open-world build 2027-01-01T20:51:03.658Z -->
 </head>
 <body>
 <div id="app">
@@ -428,7 +429,7 @@ function canvasTexFrom(c){
 }
 function sandTex(){
   return canvasTex(128,128,function(g,w,h){
-    g.fillStyle='#b09a72'; g.fillRect(0,0,w,h);
+    g.fillStyle='#9c8a68'; g.fillRect(0,0,w,h);
     for(var i=0;i<2000;i++){
       var v=Math.random();
       g.fillStyle = v>0.5? 'rgba(255,240,200,'+(v*0.20)+')' : 'rgba(120,95,60,'+(v*0.20)+')';
@@ -452,7 +453,7 @@ function waterTex(){
 }
 function padTex(){
   return canvasTex(64,64,function(g,w,h){
-    g.fillStyle='#8a8a86'; g.fillRect(0,0,w,h);
+    g.fillStyle='#63635f'; g.fillRect(0,0,w,h);
     for(var i=0;i<700;i++){
       var v=Math.random();
       g.fillStyle='rgba(0,0,0,'+(v*0.08)+')';
@@ -531,7 +532,7 @@ var WORLD = (function(){
   // axis-aligned box (used for pads, kerbs, railing bars)
   function boxInto(qb, x0,x1, y, z0,z1, vScale){
     var u0=0,u1=(x1-x0)/8, v0=0, v1=(z1-z0)/8;
-    qb.quad(x0,y,z0, x1,y,z0, x1,y,z1, x0,y,z1, u0,v0, u1,v1, 1);
+    qb.quad(x0,y,z0, x0,y,z1, x1,y,z1, x1,y,z0, u0,v0, u1,v1, 1);
   }
 
   /* ---------- road surface ---------- */
@@ -2038,12 +2039,12 @@ var GAME = (function(){
 
     camera = new THREE.PerspectiveCamera(58, window.innerWidth/window.innerHeight, 0.6, 3600);
 
-    hemi = new THREE.HemisphereLight(0xbcd6ea, 0x5a5040, 0.66);
+    hemi = new THREE.HemisphereLight(0xbcd6ea, 0x5a5040, 0.46);
     scene.add(hemi);
-    ambient = new THREE.AmbientLight(0xffffff, 0.20);
+    ambient = new THREE.AmbientLight(0xffffff, 0.14);
     scene.add(ambient);
-    sunLight = new THREE.DirectionalLight(0xfff4e2, 1.05);
-    fillLight = new THREE.DirectionalLight(0xcfe0f0, 0.36);
+    sunLight = new THREE.DirectionalLight(0xfff4e2, 0.80);
+    fillLight = new THREE.DirectionalLight(0xcfe0f0, 0.24);
     sunLight.position.set(180, 300, 120);
     scene.add(sunLight);
     fillLight.position.set(-200, 160, -180);
@@ -2137,15 +2138,15 @@ var GAME = (function(){
     scene.fog.near = dayF>0.35? 420 : 180;
     scene.fog.far  = dayF>0.35? 1700 : 950;
 
-    sunLight.intensity = 0.05 + dayF*0.95;
+    sunLight.intensity = 0.05 + dayF*0.78;
     if(fillLight){
-      fillLight.intensity = 0.05 + dayF*0.34;
+      fillLight.intensity = 0.05 + dayF*0.24;
       fillLight.position.set(cx - sx*0.5, Math.max(80, 200), cz - sz*0.5);
     }
     sunLight.color.setHex(elev<0.28? 0xffb27a : 0xfff2dc);
-    hemi.intensity = 0.12 + dayF*0.56;
+    hemi.intensity = 0.12 + dayF*0.42;
     hemi.color.setHex(elev<0.2? 0x8a6a55 : 0xbcd6ea);
-    ambient.intensity = 0.07 + dayF*0.14;
+    ambient.intensity = 0.07 + dayF*0.10;
 
     var az = (t/24)*Math.PI*2;
     var sx = Math.cos(az)*900, sy = elev*900, sz = Math.sin(az)*700;
